@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOX — Windows için kişisel yapay zekâ asistanı</title>
+<meta name="description" content="NOX, Windows’ta çalışan sesli kişisel yapay zekâ asistanı. API anahtarlı tüm yapay zekâlarla ve yerel modellerle çalışır.">
+<script defer src="js/boot.js"></script>
+<meta name="theme-color" content="#06080f">
+<meta name="description" content="NOX, Windows için sesli kişisel yapay zekâ asistanı. API anahtarlı platformlar ve yerel modellerle çalışır.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://KULLANICI.github.io/NOX/assets/og.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<meta property="og:title" content="NOX">
+<meta property="og:description" content="Konuşarak yönettiğin, istediğin yapay zekâyla çalışan Windows asistanı.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2236%22 fill=%22white%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@300;600;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NOX","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Voice-controlled personal AI assistant for Windows that works with cloud AIs and local models."}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="intro" id="intro">
+  <span class="bk" style="left:6%;top:58%;width:110px;height:110px"></span>
+  <span class="bk" style="left:78%;top:14%;width:150px;height:150px;animation-delay:-3s"></span>
+  <span class="bk" style="left:62%;top:70%;width:70px;height:70px;animation-delay:-5s"></span>
+  <span class="bk" style="left:22%;top:12%;width:60px;height:60px;animation-delay:-2s"></span>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 800 450" aria-hidden="true">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1633"/><stop offset="1" stop-color="#070a18"/></linearGradient>
+        <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16204a"/><stop offset="1" stop-color="#090e24"/></linearGradient>
+        <linearGradient id="hood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#173a99"/><stop offset=".7" stop-color="#2255d8"/><stop offset="1" stop-color="#3b7bff"/></linearGradient>
+        <radialGradient id="cast" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3b7bff" stop-opacity=".4"/><stop offset="1" stop-color="#3b7bff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="800" height="450" fill="url(#wall)"/>
+      <rect x="56" y="38" width="190" height="150" rx="6" fill="#06163a" stroke="#1d2f66" stroke-width="5"/>
+      <path d="M151 38V188M56 113H246" stroke="#1d2f66" stroke-width="3"/>
+      <g fill="#0a1d4d"><rect x="62" y="150" width="26" height="34"/><rect x="92" y="136" width="30" height="48"/><rect x="126" y="156" width="24" height="28"/><rect x="154" y="128" width="34" height="56"/><rect x="192" y="146" width="26" height="38"/><rect x="222" y="158" width="20" height="26"/></g>
+      <g fill="#7ea6ff"><rect class="st" x="98" y="146" width="3" height="3"/><rect class="st" x="106" y="158" width="3" height="3" style="animation-delay:.7s"/><rect class="st" x="164" y="140" width="3" height="3" style="animation-delay:1.4s"/><rect class="st" x="172" y="156" width="3" height="3" style="animation-delay:.3s"/><rect class="st" x="198" y="158" width="3" height="3" style="animation-delay:1s"/></g>
+      <circle class="st" cx="82" cy="62" r="1.6" fill="#fff"/><circle class="st" cx="124" cy="84" r="1.4" fill="#fff" style="animation-delay:.8s"/><circle class="st" cx="186" cy="58" r="1.6" fill="#fff" style="animation-delay:1.5s"/>
+      <circle cx="214" cy="80" r="12" fill="#f4e7b8"/><circle cx="219" cy="76" r="11" fill="#06163a"/>
+      <rect x="440" y="38" width="130" height="46" rx="5" fill="#0f1a44" stroke="#2f6bff" stroke-opacity=".45"/>
+      <text x="505" y="70" text-anchor="middle" font-family="monospace" font-size="24" fill="#5b8cff">&lt;/&gt;</text>
+      <rect x="640" y="94" width="130" height="7" rx="2" fill="#1a2552"/>
+      <rect x="650" y="66" width="10" height="28" fill="#2f6bff"/><rect x="662" y="72" width="9" height="22" fill="#5b8cff"/><rect x="673" y="62" width="11" height="32" fill="#1f4fd8"/>
+      <rect x="730" y="76" width="22" height="18" rx="3" fill="#e8ecf6"/><path d="M741 76q-12-16-4-26 10 8 4 26zM741 76q12-14 6-28-12 8-6 28z" fill="#1f8f8a"/>
+      <rect y="322" width="800" height="128" fill="url(#desk)"/>
+      <rect y="322" width="800" height="3" fill="#2a3a7a" opacity=".6"/>
+      <ellipse class="facegl" cx="480" cy="334" rx="270" ry="46" fill="url(#cast)"/>
+      <rect x="330" y="100" width="300" height="192" rx="10" fill="#8f9bbd"/>
+      <rect x="338" y="108" width="284" height="174" rx="5" fill="#060a16"/>
+      <path d="M310 292H650L690 324H270Z" fill="#6d7898"/>
+      <path d="M326 298H634L664 318H296Z" fill="#141b36"/>
+      <g stroke="#2c3a6b" stroke-width="2" stroke-dasharray="6 5"><path d="M330 304H630"/><path d="M322 310H640"/></g>
+      <path d="M270 324H690L688 329H272Z" fill="#4b5675"/>
+      <rect x="708" y="296" width="30" height="34" rx="5" fill="#e8ecf6"/><path d="M738 304q14 0 14 11t-14 11" stroke="#e8ecf6" stroke-width="5" fill="none"/>
+      <path class="steam" d="M716 290q-5-8 0-14" stroke="#9fb4e8" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="steam" style="animation-delay:1s" d="M726 290q-5-8 0-14" stroke="#9fb4e8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M140 402Q260 424 372 324" stroke="#1b49c4" stroke-width="30" stroke-linecap="round" fill="none"/>
+      <circle class="hand" cx="382" cy="318" r="11" fill="#e2b794"/>
+      <path d="M330 404Q420 392 452 332" stroke="#2255d8" stroke-width="30" stroke-linecap="round" fill="none"/>
+      <circle class="hand h2" cx="454" cy="326" r="11" fill="#e2b794"/>
+      <g class="kid">
+        <ellipse cx="178" cy="314" rx="8" ry="13" fill="#d9a888"/><ellipse cx="282" cy="314" rx="8" ry="13" fill="#d9a888"/>
+        <path d="M96 450V410Q96 362 150 352H310Q364 362 364 410V450Z" fill="url(#hood)"/>
+        <ellipse cx="230" cy="352" rx="62" ry="26" fill="#1a43b0"/>
+        <path d="M230 372V450" stroke="#163890" stroke-width="3"/>
+        <rect x="210" y="338" width="40" height="22" rx="8" fill="#d9a888"/>
+        <circle cx="230" cy="302" r="54" fill="#1b120d"/>
+        <path d="M172 306A58 58 0 0 1 288 306" stroke="#5b8cff" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <ellipse cx="170" cy="314" rx="12" ry="19" fill="#2f6bff"/><ellipse cx="290" cy="314" rx="12" ry="19" fill="#2f6bff"/>
+        <path class="facegl" d="M268 262Q302 300 284 348" stroke="#7aa5ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path class="facegl" d="M314 354Q352 360 362 400" stroke="#7aa5ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+      <ellipse class="facegl" cx="340" cy="320" rx="150" ry="120" fill="url(#cast)" style="mix-blend-mode:screen"/>
+    </svg>
+    <div class="screen" id="screen"><div class="bar"><i></i><i></i><i></i><span>nox.js</span></div><pre id="code"></pre></div>
+  </div>
+  <div class="lb t"></div><div class="lb b"></div>
+  <div class="cap" id="cap">Her şey bir satır kodla başladı.</div>
+  <div id="welcome">Hoş geldiniz.</div>
+  <div class="ipro"></div>
+  <button class="skip-intro" id="skipIntro">Atla</button>
+  <div class="lang lang-intro" role="group" aria-label="Language"><button type="button" data-lang="tr" aria-pressed="false" title="Türkçe">TR</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button><button type="button" data-lang="bg" aria-pressed="false" title="Български">BG</button></div>
+</div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="aura" aria-hidden="true"></div>
+<div class="grid" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="sweep" id="sweep" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<nav>
+  <a class="logo" href="#top"><i></i>NOX</a>
+  <div class="navr"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="tr" aria-pressed="false" title="Türkçe">TR</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button><button type="button" data-lang="bg" aria-pressed="false" title="Български">BG</button></div>
+  <ul>
+    <li><a href="#ozellikler">Özellikler</a></li>
+    <li><a href="#yapayzeka">Yapay zekâlar</a></li>
+    <li><a href="#komutlar">Komutlar</a></li>
+    <li><a href="#kurulum">Kurulum</a></li>
+    <li><a href="#sss">Sorular</a></li>
+    <li><a href="#destek">Destek</a></li>
+    <li><button class="kbdb" id="palBtn" type="button" aria-label="Hızlı gezinme">Ara <kbd>Ctrl K</kbd></button></li>
+    <li><a class="cta" href="#indir">İndir</a></li>
+  </ul></div>
+</nav>
+
+<main id="main">
+  <section id="top" data-state="idle" data-x=".75" data-y=".5" data-s=".34">
+    <div class="col">
+      <h1><span class="w"><span>Konuş.</span></span> <span class="w"><span>NOX</span></span> <span class="w"><span>halleder.</span></span></h1>
+      <p class="lead">Windows’ta çalışan sesli kişisel asistan. Beynini sen seç: API anahtarlı bulut yapay zekâları ya da bilgisayarında çalışan yerel modeller.</p>
+      <p class="rot">NOX <span id="rotw"></span><b class="rc"></b></p>
+      <div class="eq" aria-hidden="true" data-r><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i><i style="--n:17"></i><i style="--n:18"></i><i style="--n:19"></i><i style="--n:20"></i><i style="--n:21"></i><i style="--n:22"></i><i style="--n:23"></i><i style="--n:24"></i><i style="--n:25"></i><i style="--n:26"></i><i style="--n:27"></i></div>
+      <div class="btns">
+        <a class="btn" href="#indir">Windows için indir</a>
+        <a class="btn ghost" href="#ozellikler">Özellikleri gör</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="4">4</b><span>yapay zekâ çipi</span></div>
+        <div><b data-count="11">11</b><span>uyumlu platform</span></div>
+        <div><b data-count="6">6</b><span>ana yetenek</span></div>
+      </div>
+    </div>
+    <a class="cue" href="#ozellikler" aria-label="Aşağı kaydır"><i></i><span>Kaydır</span></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track"><span>OpenAI</span><span>Anthropic</span><span>Google Gemini</span><span>xAI Grok</span><span>Operator</span><span>DeepSeek</span><span>Mistral AI</span><span>Together AI</span><span>Cerebras</span><span>Ollama</span><span>LM Studio</span><span>OpenAI</span><span>Anthropic</span><span>Google Gemini</span><span>xAI Grok</span><span>Operator</span><span>DeepSeek</span><span>Mistral AI</span><span>Together AI</span><span>Cerebras</span><span>Ollama</span><span>LM Studio</span></div></div>
+
+  <section id="ozellikler" data-state="listening" data-x=".26" data-y=".5" data-s=".3">
+    <div class="col right">
+      <h2>Yapabildiği her şey.</h2>
+      <dl class="feat">
+        <div><dt>Yüz ve ses tanıma</dt><dd>Ayarlardan açabileceğin kişisel kimlik doğrulama. NOX seni tanır.</dd></div>
+        <div><dt>Doğal Türkçe konuşma</dt><dd>Konuşma motoru ve ses değiştirme seçenekleriyle akıcı Türkçe.</dd></div>
+        <div><dt>El kontrolü</dt><dd>Kamera açıkken jestlerle komut ver: kumanda, orb boyutu, susturma ve daha fazlası.</dd></div>
+        <div><dt>Medya ve uygulamalar</dt><dd>Spotify, YouTube, yerel medya ve Windows uygulamalarını yönet.</dd></div>
+        <div><dt>Komut merkezi</dt><dd>Sistem takibi, odak ve toplantı modları, akıllı belge tarama ve okuma.</dd></div>
+        <div><dt>Gelişmiş araçlar</dt><dd>Kod yaz ve çalıştır, USB’yi yönet, Windows’u otomatikleştir.</dd></div>
+        <div><dt>Telefon bağlantısı</dt><dd>Telefonundan bilgisayarındaki NOX’a komut gönder. Takvim ve WhatsApp da bağlanır.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="elkontrol" data-state="listening" data-x=".75" data-y=".5" data-s=".32">
+    <div class="col">
+      <h2>Elinle yönet.</h2>
+      <p class="mute">Kamera açıkken NOX elinin hareketlerini görür. Klavyeye ya da mikrofona dokunmadan komut verirsin.</p>
+      <dl class="feat">
+        <div><dt>Kumanda</dt><dd>Jestlerle medya ve uygulamaları yönet.</dd></div>
+        <div><dt>Orb boyutu</dt><dd>Orb’u elinle büyüt ya da küçült.</dd></div>
+        <div><dt>Susturma</dt><dd>Tek hareketle NOX’u sustur.</dd></div>
+        <div><dt>Ve daha fazlası</dt><dd>Jest komutları sürekli genişler.</dd></div>
+      </dl>
+      <div class="gest" aria-hidden="true" data-r>
+        <div class="g"><svg viewBox="0 0 48 48"><circle class="ring" cx="24" cy="24" r="19"/><circle class="gc" cx="24" cy="24" r="9"/></svg><span>Orb boyutu</span></div>
+        <div class="g"><svg viewBox="0 0 48 48"><path class="sp" d="M8 19v10h7l9 7V12l-9 7z"/><path class="wv" d="M30 18a9 9 0 0 1 0 12"/><path class="wv" d="M34 13a15 15 0 0 1 0 22"/><path class="sl" d="M10 40L40 8"/></svg><span>Susturma</span></div>
+        <div class="g"><svg viewBox="0 0 48 48"><path class="i1" d="M17 12l20 12-20 12z"/><g class="i2"><rect x="15" y="12" width="6" height="24" rx="1"/><rect x="27" y="12" width="6" height="24" rx="1"/></g><g class="i3"><path d="M13 12l16 12-16 12z"/><rect x="33" y="12" width="4" height="24" rx="1"/></g></svg><span>Kumanda</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="yapayzeka" data-state="thinking" data-x=".26" data-y=".5" data-s=".32">
+    <div class="col right">
+      <h2>Tek asistan, istediğin beyin.</h2>
+      <p class="mute">NOX’un içinde dört yapay zekâ çipi var. Her çip farklı bir kişilikle konuşur. Arkasına da istediğin yapay zekâyı bağlarsın.</p>
+      <h3>Yapay zekâ çipleri</h3>
+      <div class="chips">
+        <div class="chip main"><b>NOX</b><span>Ana çip. Sistem yönetimi ve yerel araçlar.</span></div>
+        <div class="chip"><b>JARVIS</b><span>Resmî ve deneyimli asistan.</span></div>
+        <div class="chip"><b>FRIDAY</b><span>Pratik ve enerjik asistan.</span></div>
+        <div class="chip"><b>ULTRON</b><span>Keskin ama temkinli yaklaşılan model.</span></div>
+      </div>
+      <div class="chipreply" data-r><small>Soru: “Toplantım ne zaman?” Bir çipe dokun, nasıl yanıtladığını gör.</small><p id="cr"></p></div>
+      <h3>API anahtarıyla bağlan</h3>
+      <div class="tags"><span>OpenAI</span><span>Anthropic</span><span>Google Gemini</span><span>xAI Grok</span><span>Operator</span><span>DeepSeek</span><span>Mistral AI</span><span>Together AI</span><span>Cerebras</span></div>
+      <p class="mute" style="margin-top:12px">OpenAI ile uyumlu özel sistemler de çalışır.</p>
+      <h3>Bilgisayarında çalıştır</h3>
+      <div class="tags"><span>Ollama</span><span>LM Studio</span></div>
+    </div>
+  </section>
+
+  <section id="bulutyerel" data-state="listening" data-x=".75" data-y=".5" data-s=".32">
+    <div class="col">
+      <h2>Bulut mu, yerel mi?</h2>
+      <p class="mute">İkisi de olur. Hangisinin sana uyduğunu gör.</p>
+      <div class="seg" role="tablist" aria-label="Bulut mu, yerel mi?" data-r>
+        <i class="pill"></i>
+        <button type="button" role="tab" aria-selected="true" data-t="cloud">Bulut</button>
+        <button type="button" role="tab" aria-selected="false" data-t="local">Yerel</button>
+      </div>
+      <div class="swap" data-r>
+      <dl class="feat sw on" data-p="cloud">
+        <div><dt>İnternet</dt><dd>Bulut modelleri için internet gerekir.</dd></div>
+        <div><dt>Başlangıç</dt><dd>API anahtarını gir, hemen kullanmaya başla.</dd></div>
+        <div><dt>Seçenekler</dt><dd>OpenAI, Anthropic, Gemini, Grok, DeepSeek ve daha fazlası.</dd></div>
+        <div><dt>Kurallar</dt><dd>Kullanım koşulları sağlayıcıya bağlıdır.</dd></div>
+      </dl>
+      <dl class="feat sw" data-p="local">
+        <div><dt>İnternet</dt><dd>Yerel modellerde internet gerekmez.</dd></div>
+        <div><dt>Gizlilik</dt><dd>Konuşmaların bilgisayarında kalır.</dd></div>
+        <div><dt>Kurulum</dt><dd>Modeli Ollama veya LM Studio ile bilgisayarına kurarsın.</dd></div>
+        <div><dt>Hız</dt><dd>Hız bilgisayarının gücüne bağlıdır.</dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="akis" data-state="thinking" data-x=".26" data-y=".5" data-s=".32">
+    <div class="col right">
+      <h2>Nasıl çalışır?</h2>
+      <p class="mute">Komutunu NOX alır, seçtiğin yapay zekâya danışır, sonucu bilgisayarında uygular.</p>
+      <svg class="flow" viewBox="0 0 594 150" role="img" aria-label="Sen, NOX, yapay zekâ ve bilgisayar arasındaki akış" data-r>
+        <path class="fl" d="M112 75H166"/><path class="fl" d="M270 75H324"/><path class="fl" d="M428 75H482"/>
+        <g class="nd" style="--k:0"><rect x="8" y="45" width="104" height="60" rx="12"/><text x="60" y="72">Sen</text><text class="sb" x="60" y="91">ses · el</text></g>
+        <g class="nd" style="--k:1"><rect x="166" y="45" width="104" height="60" rx="12"/><text x="218" y="72">NOX</text><text class="sb" x="218" y="91">çip + merkez</text></g>
+        <g class="nd" style="--k:2"><rect x="324" y="45" width="104" height="60" rx="12"/><text x="376" y="72">Yapay zekâ</text><text class="sb" x="376" y="91">bulut / yerel</text></g>
+        <g class="nd" style="--k:3"><rect x="482" y="45" width="104" height="60" rx="12"/><text x="534" y="72">Bilgisayar</text><text class="sb" x="534" y="91">uygulamalar</text></g>
+        <circle r="4.5" fill="#5b8cff"><animateMotion dur="4s" repeatCount="indefinite" path="M8 75H586"/></circle>
+      </svg>
+      <p class="mute">Ollama ya da LM Studio seçersen yapay zekâ da bilgisayarında çalışır.</p>
+    </div>
+  </section>
+
+  <section id="komutmerkezi" data-state="thinking" data-x=".75" data-y=".5" data-s=".32">
+    <div class="col">
+      <h2>Komut merkezi.</h2>
+      <p class="mute">Bilgisayarını tek bir arayüzden yönet ve takip et.</p>
+      <dl class="feat">
+        <div><dt>Sistem takibi</dt><dd>Bilgisayarının durumunu tek ekranda izle.</dd></div>
+        <div><dt>Odak modu</dt><dd>Çalışırken dikkatini dağıtan şeylerden uzaklaş.</dd></div>
+        <div><dt>Toplantı modu</dt><dd>Toplantıya girmeden önce tek komutla hazırlan.</dd></div>
+        <div><dt>Belge tarama ve okuma</dt><dd>Belgeyi tara, NOX içeriği anlasın ve sana okusun.</dd></div>
+      </dl>
+      <div class="dash" aria-hidden="true" data-r>
+        <div class="dh"><i></i><i></i><i></i><span>Komut merkezi</span></div>
+        <div class="dg">
+          <div class="m"><small>CPU</small><b id="vCpu">28%</b><div class="bar"><u id="bCpu"></u></div></div>
+          <div class="m"><small>RAM</small><b id="vRam">44%</b><div class="bar"><u id="bRam"></u></div></div>
+          <div class="m"><small>USB</small><b>2</b><div class="bar"><u style="width:40%"></u></div></div>
+        </div>
+        <svg class="spark" viewBox="0 0 200 40" preserveAspectRatio="none"><path id="spark"/></svg>
+        <div class="tg"><span class="tgl on">Odak modu</span><span class="tgl">Toplantı modu</span></div>
+        <small class="note">Örnek arayüz</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="senaryolar" data-state="speaking" data-x=".26" data-y=".5" data-s=".3">
+    <div class="col right">
+      <h2>Günün her anında.</h2>
+      <dl class="feat tl">
+        <div><dt>Çalışırken</dt><dd>Odak modunu aç, müziği sesinle yönet.</dd></div>
+        <div><dt>Toplantıda</dt><dd>Toplantı modunu tek komutla başlat.</dd></div>
+        <div><dt>Kod yazarken</dt><dd>NOX kodu yazar ve çalıştırır.</dd></div>
+        <div><dt>Evrak başında</dt><dd>Belgeyi tara, NOX sana okusun.</dd></div>
+        <div><dt>Dışarıdayken</dt><dd>Telefonundan bilgisayarındaki NOX’a komut gönder.</dd></div>
+        <div><dt>Dinlenirken</dt><dd>Spotify ve YouTube’u sesinle ya da elinle yönet.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="marquee rev" aria-hidden="true"><div class="track"><span>Yüz tanıma</span><span>Ses tanıma</span><span>El kontrolü</span><span>Spotify</span><span>YouTube</span><span>Windows uygulamaları</span><span>USB yönetimi</span><span>Belge tarama</span><span>Kod çalıştırma</span><span>Odak modu</span><span>Toplantı modu</span><span>Yüz tanıma</span><span>Ses tanıma</span><span>El kontrolü</span><span>Spotify</span><span>YouTube</span><span>Windows uygulamaları</span><span>USB yönetimi</span><span>Belge tarama</span><span>Kod çalıştırma</span><span>Odak modu</span><span>Toplantı modu</span></div></div>
+
+  <section id="komutlar" data-state="speaking" data-x=".75" data-y=".5" data-s=".3">
+    <div class="col">
+      <h2>Böyle konuşursun.</h2>
+      <p class="mute">NOX’a verebileceğin komutlardan dört örnek.</p>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="pills" id="pills" data-r><button type="button">Odak modu</button><button type="button">Spotify</button><button type="button">Belge oku</button><button type="button">Kod yaz</button><button type="button">Toplantı modu</button></div>
+      <small class="note">Bir komuta dokun. Örnek konuşmalar, gerçek çıktı olmayabilir.</small>
+    </div>
+  </section>
+
+  <section id="kurulum" data-state="thinking" data-x=".26" data-y=".5" data-s=".32">
+    <div class="col right">
+      <h2>Üç adımda hazır.</h2>
+      <ol class="steps">
+        <li><b>NOX.exe’yi indir</b><span>GitHub’daki son sürümü indir ve çalıştır.</span></li>
+        <li><b>Bir yapay zekâ seç</b><span>API anahtarını gir ya da Ollama veya LM Studio ile yerel bir model bağla. Sonra bir çip seç: NOX, JARVIS, FRIDAY veya ULTRON.</span></li>
+        <li><b>Konuşmaya başla</b><span>Orb ekrana gelir. Mikrofona söyle, gerisini NOX yapar.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="guvenlik" data-state="listening" data-x=".75" data-y=".5" data-s=".3">
+    <div class="col">
+      <h2>Kontrol sende.</h2>
+      <p class="mute">NOX’un ne zaman dinlediğini görürsün, kapatmak da senin elinde.</p>
+      <dl class="feat">
+        <div><dt>Kimlik doğrulama</dt><dd>Yüz ve ses tanımayı ayarlardan açarsan yalnızca sen komut verebilirsin.</dd></div>
+        <div><dt>Mikrofon ve kamera</dt><dd>Mikrofon yalnızca sen açınca dinler. Kamera el kontrolü açıkken çalışır.</dd></div>
+        <div><dt>Yerel modeller</dt><dd>Ollama veya LM Studio seçersen konuşmaların bilgisayarından dışarı çıkmaz.</dd></div>
+        <div><dt>Hesaplar</dt><dd>Bağladığın hesapları istediğin zaman kesebilirsin.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="sss" data-state="idle" data-x=".26" data-y=".5" data-s=".28">
+    <div class="col right">
+      <h2>Sık sorulanlar</h2>
+      <input class="faqs" type="search" placeholder="Soru ara…" aria-label="Soru ara…" data-r>
+      <p class="faqn mute" hidden>Sonuç bulunamadı.</p>
+      <details><summary>Hangi yapay zekâlarla çalışır?</summary><p>API anahtarı olan OpenAI, Anthropic, Google Gemini, xAI Grok, Operator, DeepSeek, Mistral AI, Together AI ve Cerebras ile çalışır. Ollama ve LM Studio ile yerel modeller de bağlanır.</p></details>
+      <details><summary>İnternet bağlantısı gerekir mi?</summary><p>API anahtarlı bulut modellerinde evet. Ollama veya LM Studio gibi yerel modellerde gerekmez.</p></details>
+      <details><summary>Çipler arasında fark ne?</summary><p>NOX sistem yönetimi ve yerel araçlar için ana çiptir. JARVIS resmî, FRIDAY pratik ve enerjik, ULTRON ise keskin ve temkinli konuşur.</p></details>
+      <details><summary>Hangi komutları verebilirim?</summary><p>Medya, uygulamalar, belgeler, odak ve toplantı modları, kod ve USB işleri için doğal cümlelerle komut verebilirsin. Kamera açıkken el hareketleri de çalışır.</p></details>
+      <details><summary>El hareketleri nasıl çalışır?</summary><p>Kamera açıkken NOX jestlerini algılar. Kumanda, orb boyutu ve susturma gibi komutları elinle verebilirsin.</p></details>
+      <details><summary>Telefondan nasıl bağlanırım?</summary><p>Telefonunu bilgisayarındaki NOX’a bağlarsın. Sonra komutları telefondan gönderebilirsin.</p></details>
+      <details><summary>Hangi Windows sürümlerinde çalışır?</summary><p>Windows 10 ve Windows 11’de çalışması hedeflenir.</p></details>
+      <details><summary>Sesim kaydediliyor mu?</summary><p>Mikrofon yalnızca sen açınca dinler. Orb, sesi yalnızca görsel tepki için işler.</p></details>
+      <details><summary>Bir hata buldum, ne yapmalıyım?</summary><p>Bize e-posta at: huseyinmilazim49@gmail.com. Ne yaptığını ve ne olduğunu yazman yeterli. İstersen GitHub’da bir “issue” de açabilirsin.</p></details>
+    </div>
+  </section>
+
+  <section id="destek" data-state="listening" data-x=".75" data-y=".5" data-s=".32">
+    <div class="col">
+      <h2>Sorun mu var? Yaz bize.</h2>
+      <p class="lead">Bir hatayla karşılaşırsan ya da takıldığın bir yer olursa bize e-posta at.</p>
+      <p><a class="mail" href="mailto:huseyinmilazim49@gmail.com?subject=NOX%20destek&amp;body=Ne%20yapt%C4%B1m%3A%0D%0ANe%20oldu%3A%0D%0A">huseyinmilazim49@gmail.com</a></p>
+      <p class="mute">Ne yaptığını ve ne olduğunu yazman yeterli. Ekran görüntüsü ve hata mesajı eklersen çok daha hızlı yardım ederiz.</p>
+      <div class="btns">
+        <a class="btn" href="mailto:huseyinmilazim49@gmail.com?subject=NOX%20destek">E-posta gönder</a>
+        <button class="btn ghost" id="copyMail" type="button">Adresi kopyala</button>
+        <a class="btn ghost" href="https://github.com/KULLANICI/NOX/issues">GitHub’da issue aç</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="indir" data-state="alert" data-x=".26" data-y=".5" data-s=".32">
+    <div class="col right">
+      <h2>NOX’u bilgisayarına al.</h2>
+      <p class="lead">Tek bir dosya. İndir, çalıştır, konuş.</p>
+      <div class="dl">
+        <div class="btns" style="margin:0">
+          <a class="btn" href="https://github.com/KULLANICI/NOX/releases/latest">NOX.exe’yi indir</a>
+          <a class="btn ghost" href="https://github.com/KULLANICI/NOX">GitHub’da incele</a>
+        </div>
+        <small>Windows 10/11</small>
+        <small class="osn" hidden>NOX şu an Windows için hazırlandı. Windows bir bilgisayardan indirebilirsin.</small>
+      </div>
+      <dl class="feat req">
+        <div><dt>İşletim sistemi</dt><dd>Windows 10 veya 11</dd></div>
+        <div><dt>Donanım</dt><dd>Mikrofon ve hoparlör. El kontrolü için kamera.</dd></div>
+        <div><dt>Yapay zekâ</dt><dd>API anahtarı ya da yerel model (Ollama, LM Studio)</dd></div>
+        <div><dt>Destek</dt><dd>Sorun yaşarsan huseyinmilazim49@gmail.com adresine yaz</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="mega" aria-hidden="true" data-r>NOX</div>
+  <div class="fgrid">
+    <div><a class="logo" href="#top"><i></i>NOX</a><p class="mute">Windows için sesli kişisel yapay zekâ asistanı. Beynini sen seç.</p></div>
+    <div><h4>Ürün</h4><a href="#ozellikler">Özellikler</a><a href="#yapayzeka">Yapay zekâlar</a><a href="#komutlar">Komutlar</a><a href="#kurulum">Kurulum</a></div>
+    <div><h4>Destek</h4><a href="#sss">Sık sorulanlar</a><a href="https://github.com/KULLANICI/NOX">GitHub</a><a href="mailto:huseyinmilazim49@gmail.com">E-posta ile yaz</a><a href="https://github.com/KULLANICI/NOX/issues">Hata bildir</a><a href="#top" id="shareLink">Siteyi paylaş</a><a href="#top">Başa dön</a></div>
+  </div>
+  <div class="fbot">© 2026 NOX. Tüm hakları saklıdır.</div>
+</footer>
+<button class="totop" type="button" aria-label="Başa dön"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="trk" cx="22" cy="22" r="19"/><circle class="prg" cx="22" cy="22" r="19"/><path class="arr" d="M16 25l6-6 6 6"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Hızlı gezinme"><div class="palbox"><input id="palq" type="text" placeholder="Bölüme git…" autocomplete="off" aria-label="Bölüm ara"><ul id="pall"></ul><div class="palhint">↑ ↓ seç · Enter git · Esc kapat</div></div></div>
+
+<script defer src="js/orb.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/lang-data.js"></script>
+<script defer src="js/i18n.js"></script>
+<script defer src="js/interactive.js"></script>
+<script defer src="js/immersive.js"></script>
+<script defer src="js/panels.js"></script>
+<script defer src="js/extras.js"></script>
+<script defer src="js/intro.js"></script>
+</body>
+</html>
